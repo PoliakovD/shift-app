@@ -62,13 +62,21 @@ public class SessionBean implements Serializable {
     }
 
     public List<Task> getFilteredTasks() {
-        return tasks.stream()
-                .filter(t -> switch (filter) {
-                    case ALL -> true;
-                    case OPEN -> t.getStatus() == Status.OPEN;
-                    case DONE -> t.getStatus() == Status.DONE;
-                })
-                .toList();
+        List<Task> result = new ArrayList<>();
+        for (Task t : tasks) {
+            boolean match;
+            if (filter == TaskFilter.ALL) {
+                match = true;
+            } else if (filter == TaskFilter.OPEN) {
+                match = t.getStatus() == Status.OPEN;
+            } else {
+                match = t.getStatus() == Status.DONE;
+            }
+            if (match) {
+                result.add(t);
+            }
+        }
+        return result;
     }
 
     public TaskFilter[] getFilters() {
