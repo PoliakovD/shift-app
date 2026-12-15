@@ -1,0 +1,41 @@
+﻿<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Вход оператора</ui:define>
+
+    <ui:define name="content">
+        <div class="card" style="max-width: 480px; margin: 0 auto;">
+            <h2>Вход оператора</h2>
+
+            <h:form>
+                <h:messages globalOnly="true" styleClass="messages"/>
+
+                <div class="row">
+                    <h:outputLabel for="userName" value="Имя оператора: "/>
+                    <h:inputText id="userName"
+                                 value="#{sessionBean.userName}"
+                                 required="true"
+                                 requiredMessage="Введите имя оператора">
+                        <f:validateLength minimum="2"/>
+                    </h:inputText>
+                    <h:message for="userName" styleClass="error"/>
+                </div>
+
+                <div class="row">
+                    <h:outputLabel for="shift" value="Смена: "/>
+                    <h:selectOneMenu id="shift" value="#{sessionBean.shift}">
+                        <f:selectItem itemLabel="Дневная" itemValue="DAY"/>
+                        <f:selectItem itemLabel="Ночная" itemValue="NIGHT"/>
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="row actions">
+                    <h:commandButton value="Войти" action="#{sessionBean.login}"/>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

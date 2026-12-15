@@ -1,0 +1,128 @@
+﻿<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Задачи смены</ui:define>
+
+    <ui:define name="content">
+
+        <h:panelGroup rendered="#{not sessionBean.loggedIn}">
+            <div class="card" style="max-width: 480px; margin: 0 auto; text-align: center;">
+                <p>Сначала войдите в систему.</p>
+                <h:link value="На страницу входа" outcome="login"/>
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{sessionBean.loggedIn}">
+
+            <div class="card">
+                <h2>Новая задача</h2>
+                <h:form>
+                    <h:messages globalOnly="true" styleClass="messages"/>
+
+                    <div class="row">
+                        <h:outputLabel for="title" value="Название задачи: "/>
+                        <h:inputText id="title"
+                                     value="#{taskForm.title}"
+                                     required="true"
+                                     requiredMessage="Введите название задачи">
+                            <f:validateLength minimum="3" maximum="100"/>
+                        </h:inputText>
+                        <h:message for="title" styleClass="error"/>
+                    </div>
+
+                    <div class="row">
+                        <h:outputLabel for="priority" value="Приоритет: "/>
+                        <h:selectOneMenu id="priority" value="#{taskForm.priority}">
+                            <f:selectItems value="#{taskForm.priorities}"
+                                           var="p"
+                                           itemLabel="#{p}"
+                                           itemValue="#{p}"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="row">
+                        <h:outputLabel for="comment" value="Комментарий: "/>
+                        <h:inputTextarea id="comment" value="#{taskForm.comment}"
+                                         rows="3" cols="40"/>
+                    </div>
+
+                    <div class="row actions">
+                        <h:commandButton value="Добавить задачу" action="#{taskForm.add}"/>
+                    </div>
+                </h:form>
+            </div>
+
+            <div class="card">
+                <h2>Список задач</h2>
+
+                <h:form>
+                    <div class="row">
+                        <h:outputLabel value="Фильтр: "/>
+                        <h:selectOneRadio value="#{sessionBean.filter}" layout="pageDirection">
+                            <f:selectItems value="#{sessionBean.filters}"
+                                           var="f"
+                                           itemLabel="#{f.label}"
+                                           itemValue="#{f}"/>
+                            <f:ajax render="@form"/>
+                        </h:selectOneRadio>
+                    </div>
+
+                    <h:dataTable id="taskList"
+                                 value="#{sessionBean.filteredTasks}"
+                                 var="t"
+                                 rendered="#{not empty sessionBean.filteredTasks}">
+                        <h:column>
+                            <f:facet name="header">Название</f:facet>
+                            <h:outputText value="#{t.title}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Приоритет</f:facet>
+                            <h:outputText value="#{t.priority}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Статус</f:facet>
+                            <h:outputText value="#{t.status}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Комментарий</f:facet>
+                            <h:outputText value="#{t.comment}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Действия</f:facet>
+                            <div class="actions">
+                                <h:commandButton value="Переключить статус"
+                                                 styleClass="secondary"
+                                                 action="#{sessionBean.toggle(t)}">
+                                    <f:ajax render="@form"/>
+                                </h:commandButton>
+                                <h:commandButton value="Удалить"
+                                                 styleClass="danger"
+                                                 action="#{sessionBean.delete(t)}">
+                                    <f:ajax render="@form"/>
+                                </h:commandButton>
+                            </div>
+                        </h:column>
+                    </h:dataTable>
+
+                    <p rendered="#{empty sessionBean.filteredTasks}"
+                       style="color:#6b7a8c; text-align:center; margin: 16px 0;">
+                        Задач по фильтру нет.
+                    </p>
+                </h:form>
+            </div>
+
+            <h:form>
+                <div class="actions" style="justify-content: flex-end;">
+                    <h:commandButton value="Завершить сессию / Сменить оператора"
+                                     styleClass="danger"
+                                     action="#{sessionBean.logout}"/>
+                </div>
+            </h:form>
+
+        </h:panelGroup>
+
+    </ui:define>
+</ui:composition>

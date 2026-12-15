@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>
+        <ui:insert name="title">Учёт смен и задач</ui:insert>
+    </title>
+    <meta charset="UTF-8"/>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #1f3a5f;
+            color: #fff;
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        header .brand {
+            font-weight: 700;
+            font-size: 16px;
+            margin-right: auto;
+        }
+
+        header .meta {
+            opacity: 0.85;
+        }
+
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e1e6eb;
+            border-radius: 8px;
+            padding: 20px 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #1f3a5f;
+        }
+
+        label {
+            display: inline-block;
+            min-width: 140px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            padding: 6px 8px;
+            border: 1px solid #c7d0d9;
+            border-radius: 4px;
+            font: inherit;
+            min-width: 240px;
+            background: #fff;
+        }
+
+        textarea {
+            vertical-align: top;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #3b7dd8;
+            box-shadow: 0 0 0 2px rgba(59, 125, 216, 0.15);
+        }
+
+        button,
+        input[type="submit"] {
+            background: #3b7dd8;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button:hover,
+        input[type="submit"]:hover {
+            background: #2f63ad;
+        }
+
+        button.danger {
+            background: #d84a3b;
+        }
+
+        button.danger:hover {
+            background: #b03a2d;
+        }
+
+        button.secondary {
+            background: #6b7a8c;
+        }
+
+        button.secondary:hover {
+            background: #566372;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #e1e6eb;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eef2f6;
+            color: #1f3a5f;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .error {
+            color: #b03a2d;
+            font-size: 13px;
+            margin-left: 6px;
+        }
+
+        .messages {
+            background: #fdecea;
+            border: 1px solid #f5c6c1;
+            border-radius: 4px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            color: #8a1f13;
+            list-style: none;
+        }
+
+        .row {
+            margin-bottom: 12px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #6b7a8c;
+            padding: 16px;
+            border-top: 1px solid #e1e6eb;
+            background: #fff;
+        }
+    </style>
+</h:head>
+<h:body>
+
+    <header>
+        <span class="brand">#{initParam['app.siteName']}</span>
+        <span class="meta">context: #{request.contextPath}</span>
+        <span class="meta" rendered="#{sessionBean.loggedIn}">
+            Пользователь: <strong>#{sessionBean.userName}</strong>
+        <span rendered="#{not empty sessionBean.loginTime}">
+        (вход: #{sessionBean.loginTimeFormatted})
+        </span>
+</span>
+        <span class="meta">Создано задач: #{stats.created}</span>
+    </header>
+
+    <main>
+        <ui:insert name="content"/>
+    </main>
+
+    <footer>
+        © Поляков Даниил 2026 Статус: #{initParam['jakarta.faces.PROJECT_STAGE']}
+    </footer>
+
+</h:body>
+</html>
